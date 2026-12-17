@@ -1,5 +1,6 @@
-import { CLICommand } from "./command.js";
-export function commandExit() {
+import { State } from "./state.js";
+export function commandExit(state: State) {
     console.log("Closing the Pokedex... Goodbye!");
+    state.readline.close();
     process.exit();
 }
