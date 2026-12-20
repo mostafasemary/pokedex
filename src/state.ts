@@ -5,6 +5,7 @@ import { PokeAPI, Pokemon } from "./pokeapi.js";
 import { commandMap, commandMapb } from "./command_map.js";
 import { commandExplore } from "./command_explore.js";
 import { commandCatch } from "./command_catch.js";
+import { commandInspect } from "./command_inspect.js";
 export type CLICommand = {
     name: string;
     description: string;
@@ -59,6 +60,11 @@ export function initState(): State {
                 name: "catch",
                 description: "catching a pokemon",
                 callback: commandCatch,
+            },
+            inspect: {
+                name: "inspect",
+                description: "Inspect a caught Pokemon",
+                callback: commandInspect,
             },
         },
         caughtPokemon: {},
