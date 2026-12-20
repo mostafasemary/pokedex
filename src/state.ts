@@ -48,7 +48,7 @@ export function initState(): State {
                 callback: commandMapb,
             },
         },
-        pokeAPI: new PokeAPI(),
+        pokeAPI: new PokeAPI(300_000),
         nextLocationsURL: null,
         prevLocationsURL: null,
     };
