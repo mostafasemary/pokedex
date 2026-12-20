@@ -24,6 +24,20 @@ export class PokeAPI {
     closeCache() {
         this.cache.stopReapLoop();
     }
+
+    async fetchLocation(locationName: string): Promise<Location> {
+        const url = `${PokeAPI.baseURL}/location-area/${locationName}`;
+        const cachedData = this.cache.get<Location>(url);
+        if (cachedData !== undefined) {
+            return cachedData;
+        }
+        const response = await fetch(url, {
+            method: "GET",
+        });
+        const pokemonsLocation: Location = await response.json();
+        this.cache.add(url, pokemonsLocation);
+        return pokemonsLocation;
+    }
 }
 
 export type ShallowLocations = {
@@ -33,5 +47,11 @@ export type ShallowLocations = {
     results: {
         name: string;
         url: string;
+    }[];
+};
+
+export type Location = {
+    pokemon_encounters: {
+        pokemon: { name: string; url: string };
     }[];
 };
