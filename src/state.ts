@@ -1,9 +1,10 @@
 import { createInterface, type Interface } from "readline";
 import { commandExit } from "./command_exit.js";
 import { commandHelp } from "./command_help.js";
-import { PokeAPI } from "./pokeapi.js";
+import { PokeAPI, Pokemon } from "./pokeapi.js";
 import { commandMap, commandMapb } from "./command_map.js";
 import { commandExplore } from "./command_explore.js";
+import { commandCatch } from "./command_catch.js";
 export type CLICommand = {
     name: string;
     description: string;
@@ -14,6 +15,7 @@ export type State = {
     readline: Interface;
     commands: Record<string, CLICommand>;
     pokeAPI: PokeAPI;
+    caughtPokemon: Record<string, Pokemon>;
     nextLocationsURL: string | null;
     prevLocationsURL: string | null;
 };
@@ -53,7 +55,13 @@ export function initState(): State {
                 description: "list of all the Pokémon in a given area",
                 callback: commandExplore,
             },
+            catch: {
+                name: "catch",
+                description: "catching a pokemon",
+                callback: commandCatch,
+            },
         },
+        caughtPokemon: {},
         pokeAPI: new PokeAPI(300_000),
         nextLocationsURL: null,
         prevLocationsURL: null,
